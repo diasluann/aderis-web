@@ -1,0 +1,138 @@
+/* Personalizacao do Bootstrap: paleta verde, cantos quadrados e hover nos botoes */
+
+:root {
+    --verde-escuro: #1b4332;
+    --verde: #2d6a4f;
+    --verde-medio: #40916c;
+    --verde-claro: #95d5b2;
+    --verde-fundo: #f1f8f4;
+}
+
+body {
+    background-color: var(--verde-fundo);
+}
+
+/* ---------- barra de cima ---------- */
+.navbar {
+    background-color: var(--verde-escuro);
+}
+
+.navbar-brand span {
+    color: var(--verde-claro);
+}
+
+/* ---------- tudo quadrado ---------- */
+.btn,
+.card,
+.form-control,
+.form-check-input,
+.badge,
+.progress,
+.progress-bar {
+    border-radius: 0;
+}
+
+/* ---------- botoes verdes ---------- */
+/* o Bootstrap 5.3 guarda as cores do botao em variaveis, entao trocamos elas */
+/* hover: inverte as cores (a letra vira o fundo e o fundo vira a letra) */
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--verde);
+    --bs-btn-border-color: var(--verde);
+    --bs-btn-hover-color: var(--verde);
+    --bs-btn-hover-bg: #ffffff;
+    --bs-btn-hover-border-color: var(--verde);
+    --bs-btn-active-color: var(--verde);
+    --bs-btn-active-bg: #ffffff;
+    --bs-btn-active-border-color: var(--verde);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--verde);
+    --bs-btn-border-color: var(--verde);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--verde);
+    --bs-btn-hover-border-color: var(--verde);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--verde);
+    --bs-btn-active-border-color: var(--verde);
+}
+
+/* ---------- links ---------- */
+a {
+    color: var(--verde);
+}
+
+a:hover {
+    color: var(--verde-medio);
+}
+
+.navbar a.nav-link {
+    color: #ffffff;
+}
+
+.navbar a.nav-link:hover {
+    color: var(--verde-claro);
+}
+
+/* ---------- campos ---------- */
+.form-control:focus {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.25);
+}
+
+/* ---------- cards ---------- */
+.card {
+    border: none;
+    border-left: 4px solid var(--verde-medio);
+}
+
+/* card de pessoa (inicio) e clicavel: no hover aparece a borda */
+/* a borda ja existe transparente, entao o card nao muda de tamanho */
+a.card {
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    border-left: 4px solid var(--verde-medio);
+}
+
+a.card:hover {
+    color: inherit;
+    border-color: var(--verde-medio);
+}
+
+.badge-verde {
+    background-color: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+/* ---------- itens do plano ---------- */
+.form-check-input:checked {
+    background-color: var(--verde-medio);
+    border-color: var(--verde-medio);
+}
+
+/* doutor ve o checkbox sem poder clicar, mas sem ficar apagado */
+.form-check-input:disabled,
+.form-check-input:disabled ~ .form-check-label {
+    opacity: 1;
+}
+
+/* item feito fica riscado */
+.feito {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.progress {
+    height: 8px;
+}
+
+.progress-bar {
+    background-color: var(--verde-medio);
+}
+
+/* tela de login */
+.caixa-login {
+    max-width: 400px;
+}
