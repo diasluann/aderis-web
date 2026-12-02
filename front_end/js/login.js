@@ -1,9 +1,7 @@
 const form = document.getElementById('form-login');
 const message = document.getElementById('mensagem');
 
-// funcao chamada quando o usuario clica em entrar
 async function fazerLogin(event) {
-    // nao deixa a pagina recarregar
     event.preventDefault();
 
     const dados = {
@@ -23,7 +21,6 @@ async function fazerLogin(event) {
             return;
         }
 
-        // guarda o usuario logado no navegador para as outras paginas usarem
         localStorage.setItem("usuario", JSON.stringify(resposta));
         window.location.href = "inicio.html";
 

@@ -1,7 +1,6 @@
 const form = document.getElementById('form-plano');
 const message = document.getElementById('mensagem');
 
-// o doutor logado cria o plano para o paciente escolhido
 const usuario = JSON.parse(localStorage.getItem("usuario"));
 const pessoa = JSON.parse(localStorage.getItem("pessoa"));
 if (!usuario || !pessoa || usuario.tipo != "doutor") {
@@ -10,7 +9,6 @@ if (!usuario || !pessoa || usuario.tipo != "doutor") {
 
 document.getElementById('subtitulo').textContent = "Plano para " + pessoa.nome;
 
-// transforma o texto (um item por linha) em uma lista, pulando linhas vazias
 function lerItens() {
     const linhas = document.getElementById('itens').value.split("\n");
     const itens = [];
@@ -22,9 +20,7 @@ function lerItens() {
     return itens;
 }
 
-// funcao chamada quando o usuario clica em salvar
 async function cadastrarPlano(event) {
-    // nao deixa a pagina recarregar
     event.preventDefault();
 
     const plano = {
@@ -34,7 +30,6 @@ async function cadastrarPlano(event) {
         itens: lerItens()
     };
 
-    // tentar mandar o plano para a API:
     try {
         const response = await fetch("http://localhost:3000/planos", {
             method: "POST",
@@ -44,7 +39,6 @@ async function cadastrarPlano(event) {
         const resposta = await response.json();
         if (!response.ok) throw new Error(resposta.message);
 
-        // deu certo, volta para a lista!!!
         window.location.href = "planos.html";
 
     } catch (error) {

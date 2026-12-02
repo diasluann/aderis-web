@@ -2,7 +2,6 @@ const lista = document.getElementById('pessoas');
 const modelo = document.getElementById('modelo-pessoa');
 const message = document.getElementById('mensagem');
 
-// pegando o usuario que fez login (se nao tiver, volta pro login)
 const usuario = JSON.parse(localStorage.getItem("usuario"));
 if (!usuario) {
     window.location.href = "index.html";
@@ -17,12 +16,10 @@ if (ehDoutor) {
     document.getElementById('subtitulo').textContent = "Meus doutores";
 }
 
-// botao sair: apaga o usuario guardado
 document.getElementById('sair').addEventListener("click", function () {
     localStorage.clear();
 });
 
-// funcao para buscar os pacientes (se for doutor) ou os doutores (se for paciente)
 async function listarPessoas() {
     let url;
     if (ehDoutor) {
@@ -51,7 +48,6 @@ async function listarPessoas() {
                 cartao.querySelector("span").textContent = pessoa.especialidade;
             }
 
-            // ao clicar, guarda a pessoa escolhida e abre os planos
             const link = cartao.querySelector("a");
             link.href = "planos.html";
             link.addEventListener("click", function () {
@@ -65,5 +61,4 @@ async function listarPessoas() {
         message.textContent = "Nao foi possivel carregar a lista! Verifique o servidor!";
     }
 }
-// chama essa funcao!
 listarPessoas();

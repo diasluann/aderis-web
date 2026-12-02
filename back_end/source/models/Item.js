@@ -18,7 +18,6 @@ class Item {
     await db.execute(sql, [planoId, descricao, feito]);
   }
 
-  // feito: 0 = nao, 1 = sim
   static async marcar(id, feito) {
     await db.execute("UPDATE itens SET feito = ? WHERE id = ?", [feito, id]);
   }

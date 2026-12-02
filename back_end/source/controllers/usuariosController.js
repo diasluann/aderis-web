@@ -1,7 +1,6 @@
 import Usuario from "../models/Usuario.js";
 
 class UsuariosController {
-  // POST /login   body: { email, senha }
   static async login(req, res) {
     const email = req.body.email;
     const senha = req.body.senha;
@@ -22,7 +21,6 @@ class UsuariosController {
     }
   }
 
-  // GET /doutores/1/pacientes
   static async listarPacientes(req, res) {
     try {
       const pacientes = await Usuario.listarPacientes(req.params.id);
@@ -32,7 +30,6 @@ class UsuariosController {
     }
   }
 
-  // GET /pacientes/4/doutores
   static async listarDoutores(req, res) {
     try {
       const doutores = await Usuario.listarDoutores(req.params.id);

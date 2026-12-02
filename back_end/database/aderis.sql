@@ -1,11 +1,8 @@
--- Execute no phpMyAdmin, aba SQL, ou importe este arquivo.
--- Rodar de novo apaga tudo e volta para os dados de teste.
 DROP DATABASE IF EXISTS aderis_db;
 CREATE DATABASE aderis_db CHARACTER SET utf8mb4;
 
 USE aderis_db;
 
--- tipo: 'doutor' ou 'paciente'
 CREATE TABLE usuarios (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome VARCHAR(100) NOT NULL,
@@ -16,14 +13,12 @@ CREATE TABLE usuarios (
   PRIMARY KEY (id)
 );
 
--- quem e paciente de quem (um doutor tem varios pacientes e um paciente tem varios doutores)
 CREATE TABLE vinculos (
   doutorId INT UNSIGNED NOT NULL,
   pacienteId INT UNSIGNED NOT NULL,
   PRIMARY KEY (doutorId, pacienteId)
 );
 
--- cada plano guarda quem fez (doutorId) e para quem (pacienteId)
 CREATE TABLE planos (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   doutorId INT UNSIGNED NOT NULL,
@@ -32,7 +27,6 @@ CREATE TABLE planos (
   PRIMARY KEY (id)
 );
 
--- itens do plano (ex: refeicao 1, refeicao 2). feito: 0 = nao, 1 = sim
 CREATE TABLE itens (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   planoId INT UNSIGNED NOT NULL,
@@ -41,7 +35,6 @@ CREATE TABLE itens (
   PRIMARY KEY (id)
 );
 
--- dados de teste (senha de todos: 123)
 INSERT INTO usuarios (nome, email, senha, tipo, especialidade) VALUES
   ('Luan', 'luan@email.com', '123', 'doutor', 'Nutricionista'),
   ('Cauan', 'cauan@email.com', '123', 'doutor', 'Personal Trainer'),
@@ -51,7 +44,6 @@ INSERT INTO usuarios (nome, email, senha, tipo, especialidade) VALUES
   ('Ana', 'ana@email.com', '123', 'paciente', ''),
   ('Luiz', 'luiz@email.com', '123', 'paciente', '');
 
--- João tem os 3 doutores, Neymar tem o Luan e o Cauan, Ana so tem a Marina, Luiz tem o Cauan e a Marina
 INSERT INTO vinculos (doutorId, pacienteId) VALUES
   (1, 4), (2, 4), (3, 4),
   (1, 5), (2, 5),

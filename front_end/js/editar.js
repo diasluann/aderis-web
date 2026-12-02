@@ -9,11 +9,9 @@ if (!usuario || !pessoa || usuario.tipo != "doutor") {
 
 document.getElementById('subtitulo').textContent = "Plano de " + pessoa.nome;
 
-// pegando o id do plano que veio na url (editar.html?id=1)
 const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
 
-// transforma o texto (um item por linha) em uma lista, pulando linhas vazias
 function lerItens() {
     const linhas = document.getElementById('itens').value.split("\n");
     const itens = [];
@@ -25,16 +23,13 @@ function lerItens() {
     return itens;
 }
 
-// funcao para buscar o plano e preencher o formulario
 async function carregarPlano() {
     try {
-        // manda o doutorId junto: a API so devolve se o plano for desse doutor
         const response = await fetch("http://localhost:3000/planos/" + id + "?doutorId=" + usuario.id);
         const plano = await response.json();
         if (!response.ok) throw new Error(plano.message);
 
         document.getElementById('titulo').value = plano.titulo;
-        // colocando um item por linha no campo de texto
         let texto = "";
         for (const item of plano.itens) {
             texto = texto + item.descricao + "\n";
@@ -47,7 +42,6 @@ async function carregarPlano() {
     }
 }
 
-// funcao chamada quando o usuario clica em salvar
 async function editarPlano(event) {
     event.preventDefault();
 
@@ -57,7 +51,6 @@ async function editarPlano(event) {
         itens: lerItens()
     };
 
-    // mandando as alteracoes para a API com o PUT
     try {
         const response = await fetch("http://localhost:3000/planos/" + id, {
             method: "PUT",
@@ -67,7 +60,6 @@ async function editarPlano(event) {
         const resposta = await response.json();
         if (!response.ok) throw new Error(resposta.message);
 
-        // deu certo, volta para a lista!!!
         window.location.href = "planos.html";
 
     } catch (error) {
@@ -76,5 +68,4 @@ async function editarPlano(event) {
 }
 
 form.addEventListener("submit", editarPlano);
-// chama essa funcao!
 carregarPlano();

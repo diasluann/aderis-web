@@ -1,6 +1,5 @@
 import db from "../db_config/dbConnect.js";
 
-// nunca trazer a senha nos SELECT
 class Usuario {
   static async login(email, senha) {
     const sql = "SELECT id, nome, email, tipo, especialidade FROM usuarios WHERE email = ? AND senha = ?";
@@ -14,7 +13,6 @@ class Usuario {
     return usuarios[0];
   }
 
-  // pega os vinculos do doutor e busca cada paciente
   static async listarPacientes(doutorId) {
     const [vinculos] = await db.execute("SELECT pacienteId FROM vinculos WHERE doutorId = ?", [doutorId]);
 
@@ -26,7 +24,6 @@ class Usuario {
     return pacientes;
   }
 
-  // pega os vinculos do paciente e busca cada doutor
   static async listarDoutores(pacienteId) {
     const [vinculos] = await db.execute("SELECT doutorId FROM vinculos WHERE pacienteId = ?", [pacienteId]);
 

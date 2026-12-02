@@ -8,7 +8,6 @@ class Plano {
     return vinculos.length > 0;
   }
 
-  // so os planos que ESSE doutor fez para ESSE paciente, cada um com seus itens
   static async listar(doutorId, pacienteId) {
     const sql = "SELECT * FROM planos WHERE doutorId = ? AND pacienteId = ?";
     const [planos] = await db.execute(sql, [doutorId, pacienteId]);
@@ -28,7 +27,6 @@ class Plano {
     return plano;
   }
 
-  // plano.itens e uma lista de textos: ["Refeicao 1", "Refeicao 2"]
   static async cadastrar(plano) {
     const sql = "INSERT INTO planos (doutorId, pacienteId, titulo) VALUES (?, ?, ?)";
     const [resultado] = await db.execute(sql, [plano.doutorId, plano.pacienteId, plano.titulo]);
@@ -43,8 +41,6 @@ class Plano {
   static async atualizar(id, plano) {
     await db.execute("UPDATE planos SET titulo = ? WHERE id = ?", [plano.titulo, id]);
 
-    // apaga os itens antigos e grava os novos,
-    // mas o item que continuou com o mesmo texto mantem o "feito"
     const itensAntigos = await Item.listarPorPlano(id);
     await Item.excluirPorPlano(id);
 
@@ -61,7 +57,6 @@ class Plano {
   }
 
   static async excluir(id) {
-    // primeiro os itens, depois o plano
     await Item.excluirPorPlano(id);
     await db.execute("DELETE FROM planos WHERE id = ?", [id]);
   }

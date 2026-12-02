@@ -1,8 +1,6 @@
 import Plano from "../models/Plano.js";
 import Item from "../models/Item.js";
 
-// Validação compartilhada pelo cadastro e pela atualização.
-// O plano precisa de título e de pelo menos um item.
 function dadosValidos(plano) {
   if (!plano) {
     return false;
@@ -19,13 +17,7 @@ function dadosValidos(plano) {
   return true;
 }
 
-// REGRA DO VINCULO:
-// - para ver os planos, o doutor e o paciente precisam ter vinculo
-// - a lista sempre filtra pelo doutor, entao o Doutor 1 nunca ve o plano do Doutor 2
-// - para abrir, editar ou excluir um plano, o doutorId tem que ser o de quem criou
-// - so o paciente dono do plano pode marcar um item como feito
 class PlanosController {
-  // GET /planos?doutorId=1&pacienteId=4
   static async listar(req, res) {
     const doutorId = req.query.doutorId;
     const pacienteId = req.query.pacienteId;
@@ -47,7 +39,6 @@ class PlanosController {
     }
   }
 
-  // GET /planos/5?doutorId=1
   static async buscar(req, res) {
     try {
       const plano = await Plano.buscarPorId(req.params.id);
@@ -65,7 +56,6 @@ class PlanosController {
     }
   }
 
-  // POST /planos   body: { doutorId, pacienteId, titulo, itens: ["Refeição 1", "Refeição 2"] }
   static async cadastrar(req, res) {
     if (!dadosValidos(req.body)) {
       return res.status(400).json({ message: "Preencha o título e pelo menos um item." });
@@ -84,7 +74,6 @@ class PlanosController {
     }
   }
 
-  // PUT /planos/5   body: { doutorId, titulo, itens: [...] }
   static async atualizar(req, res) {
     if (!dadosValidos(req.body)) {
       return res.status(400).json({ message: "Preencha o título e pelo menos um item." });
@@ -107,7 +96,6 @@ class PlanosController {
     }
   }
 
-  // DELETE /planos/5?doutorId=1
   static async excluir(req, res) {
     try {
       const plano = await Plano.buscarPorId(req.params.id);
@@ -126,7 +114,6 @@ class PlanosController {
     }
   }
 
-  // PUT /planos/5/itens/12   body: { pacienteId, feito }   (feito: 0 ou 1)
   static async marcarItem(req, res) {
     const feito = req.body.feito;
     if (feito !== 0 && feito !== 1) {
